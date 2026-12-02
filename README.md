@@ -1,38 +1,118 @@
-# accounting-agent
+# 🧾 accounting-agent
 
-Agente de contabilidade com IA, desenvolvido durante o curso.
+> Agente de contabilidade com IA, desenvolvido durante o curso. Organiza tarefas contábeis em agentes, ferramentas e habilidades reutilizáveis sobre modelos de linguagem (LLMs).
 
-## Estrutura
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)
+
+---
+
+## 📌 Sobre o projeto
+
+O **accounting-agent** é um projeto Python que reúne, em uma estrutura limpa e escalável, os componentes de um agente de IA aplicado à contabilidade:
+
+- **LLM**: camada de acesso aos modelos de linguagem.
+- **Agentes**: orquestram o raciocínio e decidem o que fazer.
+- **Ferramentas (tools)**: funções que os agentes podem chamar (cálculos, leitura de dados, etc.).
+- **Habilidades (skills)**: blocos reutilizáveis de conhecimento e instruções.
+
+O projeto foi estruturado seguindo boas práticas desde o primeiro commit: ambiente virtual isolado, segredos fora do código, testes e documentação separados.
+
+## 🗂️ Estrutura do projeto
 
 ```
 accounting-agent/
-├── pyproject.toml
-├── README.md
-├── .env.example
+├── pyproject.toml            # metadados, dependências e configuração do projeto
+├── README.md                 # este arquivo
+├── LICENSE                   # licença MIT
+├── .env.example              # modelo das variáveis de ambiente
+├── .gitignore                # arquivos ignorados pelo Git (inclui .env)
 ├── src/accounting_agent/
-│   ├── llm/        # clientes e wrappers de modelos
-│   ├── agents/     # definição dos agentes
-│   ├── tools/      # ferramentas que os agentes usam
-│   ├── skills/     # habilidades reutilizáveis
-│   └── config.py   # configuração e variáveis de ambiente
-├── tests/
-└── docs/
+│   ├── llm/                  # clientes e wrappers de modelos
+│   ├── agents/               # definição dos agentes
+│   ├── tools/                # ferramentas que os agentes usam
+│   ├── skills/               # habilidades reutilizáveis
+│   └── config.py             # configuração e variáveis de ambiente
+├── tests/                    # testes automatizados
+└── docs/                     # documentação adicional
 ```
 
-## Como rodar
+## ✅ Pré-requisitos
+
+- [Python](https://www.python.org/downloads/) 3.10 ou superior
+- [Git](https://git-scm.com/)
+- Uma chave de API do provedor de LLM usado no curso
+
+## 🚀 Instalação
 
 ```bash
+# 1. Clone o repositório
+git clone https://github.com/MariaDiellen/accounting-agent.git
+cd accounting-agent
+
+# 2. Crie e ative o ambiente virtual
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
+
+# 3. Instale o projeto (modo editável, com dependências de desenvolvimento)
 pip install -e ".[dev]"
-cp .env.example .env             # preencha com suas chaves
+```
+
+## 🔐 Configuração
+
+Os segredos **nunca** ficam no código. Copie o arquivo de exemplo e preencha com suas chaves:
+
+```bash
+cp .env.example .env             # Windows: copy .env.example .env
+```
+
+Abra o `.env` e preencha as variáveis listadas em `.env.example`. O arquivo `.env` já está no `.gitignore`, então não será enviado ao GitHub.
+
+## ▶️ Como usar
+
+Em construção. Os exemplos de uso serão adicionados conforme os agentes forem implementados.
+
+```python
+# exemplo ilustrativo — ajuste conforme a implementação
+from accounting_agent.config import ...
+```
+
+## 🧪 Testes
+
+```bash
 pytest
 ```
 
-## Boas práticas do projeto
+## 🛣️ Roadmap
 
-1. Um ambiente virtual por projeto.
-2. Segredos fora do código: `.env` está no `.gitignore`.
-3. Git desde o primeiro commit.
-4. Repositório no GitHub.
-5. Licença MIT.
+- [x] Estrutura inicial do projeto
+- [x] Configuração de ambiente (`.env.example`, `.gitignore`)
+- [x] Licença MIT
+- [ ] Cliente de LLM em `llm/`
+- [ ] Primeiro agente em `agents/`
+- [ ] Ferramentas contábeis em `tools/`
+- [ ] Habilidades reutilizáveis em `skills/`
+- [ ] Testes automatizados em `tests/`
+- [ ] Documentação em `docs/`
+
+## 🤝 Contribuindo
+
+Sugestões e melhorias são bem-vindas!
+
+1. Faça um fork do projeto
+2. Crie uma branch: `git checkout -b minha-feature`
+3. Faça o commit: `git commit -m "feat: minha feature"`
+4. Envie para o GitHub: `git push origin minha-feature`
+5. Abra um Pull Request
+
+## 📄 Licença
+
+Distribuído sob a licença **MIT**. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+
+## 👩‍💻 Autora
+
+**Maria Diellen**
+
+[![GitHub](https://img.shields.io/badge/GitHub-MariaDiellen-181717?logo=github)](https://github.com/MariaDiellen)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-maria--diellen-0A66C2?logo=linkedin)](https://linkedin.com/in/maria-diellen)
