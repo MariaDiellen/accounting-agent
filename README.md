@@ -19,6 +19,17 @@ O **accounting-agent** é um projeto Python que reúne, em uma estrutura limpa e
 
 O projeto foi estruturado seguindo boas práticas desde o primeiro commit: ambiente virtual isolado, segredos fora do código, testes e documentação separados.
 
+## 🛠️ Tecnologias utilizadas
+
+| Tecnologia | Para que serve |
+| --- | --- |
+| [Python 3.10+](https://www.python.org/) | Linguagem principal do projeto |
+| [Google AI Studio (API Gemini)](https://aistudio.google.com/) | Acesso ao modelo de linguagem (LLM) |
+| [python-dotenv](https://pypi.org/project/python-dotenv/) | Carrega as variáveis de ambiente do arquivo `.env` |
+| [pytest](https://docs.pytest.org/) | Testes automatizados |
+| [setuptools](https://setuptools.pypa.io/) + `pyproject.toml` | Empacotamento e gerenciamento das dependências |
+| [Git](https://git-scm.com/) e [GitHub](https://github.com/) | Controle de versão e hospedagem do código |
+
 ## 🗂️ Estrutura do projeto
 
 ```
@@ -42,7 +53,15 @@ accounting-agent/
 
 - [Python](https://www.python.org/downloads/) 3.10 ou superior
 - [Git](https://git-scm.com/)
-- Uma chave de API do provedor de LLM usado no curso
+- **Chave de API do Google**, obtida gratuitamente no [Google AI Studio](https://aistudio.google.com/apikey)
+
+### Como obter a chave de API do Google
+
+1. Acesse o [Google AI Studio](https://aistudio.google.com/apikey) e entre com sua conta Google.
+2. Clique em **"Create API key"** (Criar chave de API).
+3. Copie a chave gerada. Você vai colocá-la no arquivo `.env` (veja a seção de configuração).
+
+> ⚠️ Nunca compartilhe sua chave nem a envie para o GitHub.
 
 ## 🚀 Instalação
 
@@ -61,7 +80,7 @@ pip install -e ".[dev]"
 
 ## 🔐 Configuração
 
-Os segredos **nunca** ficam no código. Copie o arquivo de exemplo e preencha com suas chaves:
+Os segredos **nunca** ficam no código. Copie o arquivo de exemplo e preencha com a sua chave de API do Google:
 
 ```bash
 cp .env.example .env             # Windows: copy .env.example .env
